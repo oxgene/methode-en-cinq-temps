@@ -171,30 +171,48 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
 .flip .strike::after{width:108%}
 
 /* ===== 4 · La méthode, racontée ===== */
-.meth .line{position:absolute;left:90px;top:64px;width:1180px;height:220px}
+.meth .line{position:absolute;left:90px;top:64px;width:980px;height:220px}
 .meth .line>div{position:absolute;left:0;top:44px;opacity:0;translate:0 20px;transition:opacity .5s,translate .7s}
 .meth .line>div.cur{opacity:1;translate:0 0;transition-delay:.25s}
 .meth .line>div p{font-size:56px;line-height:1.14;font-family:var(--disp);font-variation-settings:"opsz" 96,"wght" 650,"wdth" 95;letter-spacing:-.01em;text-wrap:balance}
-.meth .scene{left:40px;top:230px;width:1600px;height:540px;perspective-origin:50% 20%}
-.stairs{transform:rotateX(-18deg) rotateY(20deg);scale:.9}
-.st{position:absolute;transform:translate3d(var(--x),200px,0) scaleY(var(--s));opacity:0;transition:opacity .6s,transform 1.2s var(--spring);transition-delay:var(--d)}
-.meth.on .st{opacity:1;transform:translate3d(var(--x),0,0) scaleY(var(--s))}
-.meth.k1 .st{transform:translate3d(var(--x),0,0) scaleY(1)}
+.meth .scene{left:-20px;top:230px;width:1600px;height:540px;perspective-origin:50% 20%}
+.stairs{transform:rotateX(-17deg) rotateY(14deg);scale:.98}
+/* les gouttes tombent en cascade ; au sol, chacune s'étale et devient son bloc de gelée */
+.dp{position:absolute;left:-46px;top:-92px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--sa) 38%,var(--sb));transform:translate3d(var(--x),-1100px,0);opacity:0}
+.meth.on .dp{animation:fall .55s cubic-bezier(.6,0,1,.7) var(--d) both}
+@keyframes fall{0%{transform:translate3d(var(--x),-1100px,0) scale(.8,1.3);opacity:1}80%{transform:translate3d(var(--x),-24px,0) scale(.85,1.25);opacity:1}100%{transform:translate3d(var(--x),0,0) scale(2.1,.18);opacity:0}}
+.st{position:absolute;transform:translate3d(var(--x),0,0) scale3d(.2,0,.2);transition:transform .95s cubic-bezier(.3,1.75,.4,1);transition-delay:calc(var(--d) + .47s)}
+.meth.on .st{transform:translate3d(var(--x),0,0) scale3d(1,var(--s),1)}
+.meth.k1 .st{transform:translate3d(var(--x),0,0) scale3d(1,1,1);transition:transform 1.1s cubic-bezier(.3,1.45,.4,1);transition-delay:calc(var(--d) * .5)}
 .st .cub{--w:196px;--d:196px}
-.st .cub>i{border-radius:6px}
+.st .cub>i{border-radius:14px}
 .st .cub>.fr{background:linear-gradient(170deg,var(--sa),var(--sb))}
 .st .cub>.tp{background:color-mix(in srgb,var(--sa) 62%,white)}
-.st .cub>.rt,.st .cub>.lf{background:linear-gradient(170deg,color-mix(in srgb,var(--sa) 80%,#30104a),color-mix(in srgb,var(--sb) 78%,#30104a))}
+.st .cub>.rt,.st .cub>.lf{background:linear-gradient(170deg,color-mix(in srgb,var(--sa) 86%,#7a1a6a),color-mix(in srgb,var(--sb) 86%,#7a1a6a))}
 .st .cub>.bk,.st .cub>.bt{background:var(--sb)}
 .st .num{position:absolute;left:-98px;width:196px;bottom:8px;text-align:center;color:#fff;font-family:var(--disp);font-variation-settings:"opsz" 96,"wght" 800;font-size:54px;line-height:1;
-  transform:translateZ(99px);opacity:0;transition:opacity .5s .6s}
+  transform:translateZ(99px);opacity:0;transition:opacity .5s .7s}
 .meth.k1 .st .num{opacity:.95}
-.stl{position:absolute;left:-110px;width:220px;top:16px;text-align:center;font-family:var(--disp);font-variation-settings:"opsz" 48,"wght" 720;font-size:33px;white-space:nowrap;
-  transform:translate3d(var(--x),0,100px);opacity:0;transition:opacity .6s;transition-delay:calc(var(--d) + .4s)}
+.stl{position:absolute;left:-110px;width:220px;top:16px;text-align:center;font-family:var(--disp);font-variation-settings:"opsz" 48,"wght" 720;font-size:36px;white-space:nowrap;
+  transform:translate3d(var(--x),0,100px);opacity:0;transition:opacity .5s;transition-delay:calc(var(--d) + .95s)}
 .meth.on .stl{opacity:1}
-.gate{position:absolute;opacity:0;scale:.6;transition:opacity .5s,scale .7s var(--spring)}
-.meth.k2 .gate{opacity:1;scale:1}
-.gate i{position:absolute;left:-2px;top:44px;width:4px;height:var(--gh,60px);background:var(--ink);border-radius:2px}
+/* les deux GO : un cadenas se pose sur la marche, s'ouvre, et la pastille en sort */
+.gate{position:absolute}
+.lock{position:absolute;left:-33px;top:-44px;width:66px;height:86px;overflow:visible;scale:0;transition:scale .5s var(--spring)}
+.lock .shk{transform-box:view-box;transform-origin:53px 44px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.gp{position:absolute;left:0;top:0;translate:-50% -20px;scale:0;transition:translate .7s var(--spring),scale .6s var(--spring)}
+.meth.k2 .lock{scale:1;transition-delay:var(--gd)}
+.meth.k2 .lock .shk{transform:translateY(-9px) rotate(32deg);transition-delay:calc(var(--gd) + .55s)}
+.meth.k2 .gp{translate:-50% var(--py);scale:1;transition-delay:calc(var(--gd) + .8s)}
+/* la porte, en haut de la dernière marche */
+.door{position:absolute;transform:translate3d(420px,-310px,0) scale(0);transform-origin:0 0;transition:transform .8s var(--spring)}
+.meth.k3 .door{transform:translate3d(420px,-310px,0) scale(1)}
+.door i{position:absolute;left:-62px;top:-176px;width:124px;height:176px;border-radius:62px 62px 0 0}
+.door .dfr{background:linear-gradient(#fff,#FFE9D6);box-shadow:0 0 0 9px var(--ink),0 0 0 rgba(255,235,210,0);transition:box-shadow 1s 1s}
+.meth.k3 .door .dfr{box-shadow:0 0 0 9px var(--ink),0 0 70px 18px rgba(255,236,214,.95)}
+.door .dlf{background:linear-gradient(160deg,#8F78FF,var(--c5));transform-origin:0 50%;transition:transform 1.1s var(--ease);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.door .dlf::after{content:"";position:absolute;right:16px;top:98px;width:12px;height:12px;border-radius:50%;background:#fff}
+.meth.k3 .door .dlf{transform:rotateY(-112deg);transition-delay:.8s}
 
 /* ===== 5-9 · Un chantier : un objet au centre, une phrase dessous ===== */
 .ch{padding:0}
@@ -222,14 +240,14 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
 /* Cadrer : le patron qui se plie en boîte, les documents y tombent, le couvercle se ferme */
 .box{--tx:-27deg;--y0:-32deg;--amp:9deg;animation:sway 14s ease-in-out infinite;scale:.82}
 .box .f{position:absolute;left:-140px;top:-140px;width:280px;height:280px;border-radius:16px;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,#FFB98C,#FF7F86);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65);transition:transform 1.4s var(--ease)}
+  background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 75%) var(--bc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65);transition:transform 1.4s var(--ease),background-color 1.1s}
 .box .f b,.lid b{font-family:var(--disp);font-variation-settings:"opsz" 48,"wght" 720;font-size:40px;color:#fff;opacity:0;transition:opacity .6s}
 .ch.k1 .box .f b,.ch.k1 .lid b{opacity:1;transition-delay:1.2s}
-.box .bot{transform:translateY(140px) rotateX(90deg);transform-origin:50% 50%;background:linear-gradient(160deg,#FFA77A,#FF8E78)}
+.box .bot{transform:translateY(140px) rotateX(90deg);transform-origin:50% 50%;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(120,20,90,.12)) var(--bc)}
 .box .fr{transform:translateZ(140px) rotateX(-90deg)}
 .box .bk{transform:rotateY(180deg) translateZ(140px) rotateX(-90deg)}
-.box .lf{transform:rotateY(-90deg) translateZ(140px) rotateX(-90deg);background:linear-gradient(160deg,#FF9C80,#FF6F91)}
-.box .rt{transform:rotateY(90deg) translateZ(140px) rotateX(-90deg);background:linear-gradient(160deg,#FF9C80,#FF6F91)}
+.box .lf{transform:rotateY(-90deg) translateZ(140px) rotateX(-90deg);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(120,20,90,.2)) var(--bc)}
+.box .rt{transform:rotateY(90deg) translateZ(140px) rotateX(-90deg);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(120,20,90,.2)) var(--bc)}
 .ch.k1 .box .fr{transform:translateZ(140px)}
 .ch.k1 .box .bk{transform:rotateY(180deg) translateZ(140px)}
 .ch.k1 .box .lf{transform:rotateY(-90deg) translateZ(140px)}
@@ -237,15 +255,19 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
 .box .fr{transition-delay:.3s}.box .rt{transition-delay:.45s}.box .bk{transition-delay:.6s}.box .lf{transition-delay:.75s}
 .lid{position:absolute;left:-140px;top:-420px;width:280px;height:280px;transform-origin:50% 100%;transform:translateZ(-140px) rotateX(0deg) scaleY(0);transition:transform 1.3s var(--ease)}
 .lid i{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,#FFC9A6,#FF9A62);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
-.lid .out{transform:rotateY(180deg);background:linear-gradient(160deg,#FFD3B5,#FFA272)}
+  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.1)) var(--bc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65);transition:background-color 1.1s}
+.lid .out{transform:rotateY(180deg)}
 .ch.k1 .lid{transform:translateZ(-140px) rotateX(7deg) scaleY(1);transition-delay:.9s}
 .ch.k3 .lid{transform:translateZ(-140px) rotateX(-90deg) scaleY(1);transition-delay:0s}
 .doc{position:absolute;left:-45px;top:-60px;width:90px;height:120px;border-radius:8px;background:#fff;box-shadow:0 4px 14px rgba(21,19,26,.18);
   transform:translate3d(var(--x),-560px,var(--z)) rotateY(var(--r)) rotateZ(var(--q));opacity:0;transition:transform .9s cubic-bezier(.5,0,.75,.6),opacity .3s;transition-delay:calc(var(--i)*.28s)}
 .doc::before{content:"";position:absolute;left:14px;right:14px;top:18px;height:8px;border-radius:4px;background:var(--c1);box-shadow:0 20px 0 #E9E4EC,0 40px 0 #E9E4EC,0 60px 0 #E9E4EC}
 .ch.k2 .doc{transform:translate3d(var(--x),44px,var(--z)) rotateY(var(--r)) rotateZ(0deg);opacity:1}
-.ch.k3 .cadre .floor-shadow{background:radial-gradient(circle,rgba(255,111,145,.5),transparent 68%)}
+.cadre{--bc:#FF8E6E}
+.cadre.k2{--bc:var(--c3)}
+.cadre.k3{--bc:var(--c5)}
+.cadre.k3 .floor-shadow{background:radial-gradient(circle,rgba(106,75,255,.5),transparent 68%)}
+.cadre .doc::before{background:var(--bc)}
 
 /* Comprendre : trois cercles d'écoute qui prennent du relief */
 .rings{transform:rotateX(-24deg);--m:1}
@@ -455,27 +477,33 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
 </section>
 
 <!-- 4 · La méthode, racontée -->
-<section class="s meth" data-n="3" style="--k:var(--c4);--hx:60%;--hy:70%">
+<section class="s meth" data-n="3" data-exit="door" style="--k:var(--c4);--hx:60%;--hy:70%">
   <div class="line">
     <p class="kick a">La méthode</p>
     <div data-k="0"><p>Pour avancer sans se perdre, nous avons découpé le travail en <span class="hl auto" style="--k:var(--c3)">cinq chantiers</span>.</p></div>
-    <div data-k="1"><p>Ils se suivent comme des marches&nbsp;: chacun <span class="hl" style="--k:var(--c3)">s'appuie sur le précédent</span>.</p></div>
+    <div data-k="1"><p>Ils se suivent comme des marches&nbsp;: chacun nous fait <span class="hl" style="--k:var(--c3)">gagner en hauteur</span>.</p></div>
     <div data-k="2"><p>Deux décisions prises ensemble, les <span class="hl" style="--k:var(--c3)">GO</span>, ouvrent les deux dernières marches.</p></div>
     <div data-k="3"><p>Chaque chantier répond à <span class="hl" style="--k:var(--c3)">un enjeu</span>. Je vous les présente un par un.</p></div>
   </div>
-  <div class="scene"><div class="w stairs" style="top:68%">
-    <div class="st" style="--x:-420px;--d:.0s;--s:1;--sa:#FFB27F;--sb:var(--c1)"><div class="cub" style="--h:70px;transform:translateY(-35px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">1</span></div>
-    <div class="st" style="--x:-210px;--d:.1s;--s:.538;--sa:var(--c1);--sb:var(--c2)"><div class="cub" style="--h:130px;transform:translateY(-65px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">2</span></div>
-    <div class="st" style="--x:0px;--d:.2s;--s:.368;--sa:var(--c2);--sb:var(--c3)"><div class="cub" style="--h:190px;transform:translateY(-95px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">3</span></div>
-    <div class="st" style="--x:210px;--d:.3s;--s:.28;--sa:var(--c3);--sb:var(--c4)"><div class="cub" style="--h:250px;transform:translateY(-125px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">4</span></div>
-    <div class="st" style="--x:420px;--d:.4s;--s:.226;--sa:var(--c4);--sb:var(--c5)"><div class="cub" style="--h:310px;transform:translateY(-155px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">5</span></div>
-    <span class="stl" style="--x:-420px;--d:.0s">Cadrer</span>
-    <span class="stl" style="--x:-210px;--d:.1s">Comprendre</span>
-    <span class="stl" style="--x:0px;--d:.2s">Définir</span>
-    <span class="stl" style="--x:210px;--d:.3s">Créer</span>
-    <span class="stl" style="--x:420px;--d:.4s">Déployer</span>
-    <div class="gate" style="transform:translate3d(105px,-355px,100px)"><span class="pill ink" style="position:absolute;translate:-50% 0"><span>GO stratégique</span></span><i></i></div>
-    <div class="gate" style="transform:translate3d(315px,-415px,100px);transition-delay:.35s"><span class="pill ink" style="position:absolute;translate:-50% 0"><span>GO créatif</span></span><i></i></div>
+  <div class="scene"><div class="w stairs" style="top:77%">
+    <div class="st" style="--x:-420px;--d:0.0s;--s:1;--sa:#FFB27F;--sb:var(--c1)"><div class="cub" style="--h:70px;transform:translateY(-35px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">1</span></div>
+    <div class="st" style="--x:-210px;--d:0.3s;--s:.538;--sa:var(--c1);--sb:var(--c2)"><div class="cub" style="--h:130px;transform:translateY(-65px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">2</span></div>
+    <div class="st" style="--x:0px;--d:0.6s;--s:.368;--sa:var(--c2);--sb:var(--c3)"><div class="cub" style="--h:190px;transform:translateY(-95px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">3</span></div>
+    <div class="st" style="--x:210px;--d:0.9s;--s:.28;--sa:var(--c3);--sb:var(--c4)"><div class="cub" style="--h:250px;transform:translateY(-125px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">4</span></div>
+    <div class="st" style="--x:420px;--d:1.2s;--s:.226;--sa:var(--c4);--sb:var(--c5)"><div class="cub" style="--h:310px;transform:translateY(-155px)"><i class="fr"></i><i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="tp"></i><i class="bt"></i></div><span class="num">5</span></div>
+    <span class="stl" style="--x:-420px;--d:0.0s">Cadrer</span>
+    <span class="stl" style="--x:-210px;--d:0.3s">Comprendre</span>
+    <span class="stl" style="--x:0px;--d:0.6s">Définir</span>
+    <span class="stl" style="--x:210px;--d:0.9s">Créer</span>
+    <span class="stl" style="--x:420px;--d:1.2s">Déployer</span>
+    <i class="dp" style="--x:-420px;--d:0.0s;--sa:#FFB27F;--sb:var(--c1)"></i>
+    <i class="dp" style="--x:-210px;--d:0.3s;--sa:var(--c1);--sb:var(--c2)"></i>
+    <i class="dp" style="--x:0px;--d:0.6s;--sa:var(--c2);--sb:var(--c3)"></i>
+    <i class="dp" style="--x:210px;--d:0.9s;--sa:var(--c3);--sb:var(--c4)"></i>
+    <i class="dp" style="--x:420px;--d:1.2s;--sa:var(--c4);--sb:var(--c5)"></i>
+    <div class="gate" style="transform:translate3d(210px,-186px,100px);--gd:0s;--py:60px"><svg class="lock" viewBox="0 0 70 92"><path class="shk" d="M17 44 V28 a18 18 0 0 1 36 0 V44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="5" y="40" width="60" height="48" rx="13" fill="#fff"/><circle cx="35" cy="59" r="7" fill="#15131A"/><rect x="32" y="60" width="6" height="15" rx="3" fill="#15131A"/></svg><span class="pill ink gp"><span>GO stratégique</span></span></div>
+    <div class="gate" style="transform:translate3d(420px,-244px,100px);--gd:1.2s;--py:62px"><svg class="lock" viewBox="0 0 70 92"><path class="shk" d="M17 44 V28 a18 18 0 0 1 36 0 V44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="5" y="40" width="60" height="48" rx="13" fill="#fff"/><circle cx="35" cy="59" r="7" fill="#15131A"/><rect x="32" y="60" width="6" height="15" rx="3" fill="#15131A"/></svg><span class="pill ink gp"><span>GO créatif</span></span></div>
+    <div class="door"><i class="dfr"></i><i class="dlf"></i></div>
   </div></div>
 </section>
 
@@ -498,8 +526,8 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
   </div>
   <div class="cap">
     <div data-k="1"><span class="l">L'enjeu <span class="pips"><i class="o"></i><i></i><i></i></span></span><p>S'accorder sur <b>l'ampleur</b>, le <b>calendrier</b> et le <b>budget</b> avant de s'engager.</p></div>
-    <div data-k="2"><span class="l">Ce qu'on fait <span class="pips"><i class="o"></i><i class="o"></i><i></i></span></span><p>Le brief, son compte rendu, une <b>fiche de cadrage</b> et un <b>questionnaire</b>.</p></div>
-    <div data-k="3"><span class="l">Ce que ça garantit <span class="pips"><i class="o"></i><i class="o"></i><i class="o"></i></span></span><p><span class="hl"><b>Pas de surprise</b></span> en cours de route&nbsp;: tout le monde part du même cadre.</p></div>
+    <div data-k="2" style="--k:var(--c3)"><span class="l">Ce qu'on fait <span class="pips"><i class="o"></i><i class="o"></i><i></i></span></span><p>Le brief, son compte rendu, une <b>fiche de cadrage</b> et un <b>questionnaire</b>.</p></div>
+    <div data-k="3" style="--k:var(--c5)"><span class="l">Ce que ça garantit <span class="pips"><i class="o"></i><i class="o"></i><i class="o"></i></span></span><p><span class="hl"><b>Pas de surprise</b></span> en cours de route&nbsp;: tout le monde part du même cadre.</p></div>
   </div>
 </section>
 
@@ -728,7 +756,13 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
     tsvg.animate([{transform:'translateX(0)'},{transform:'translateX(-1600px)'}],{duration:1250,easing:'linear'});
     setTimeout(swap,625);setTimeout(()=>{busy=false},900);
   }
-  function next(){if(busy)return;if(k<N[i]){k++;paint(false)}else if(i<S.length-1){sweep(1,()=>{i++;k=0;paint(true)})}}
+  function next(){if(busy)return;if(k<N[i]){k++;paint(false)}else if(i<S.length-1){
+      const s=S[i],d=s.dataset.exit&&s.querySelector('.dfr');
+      if(d&&s.animate){busy=true;const r=d.getBoundingClientRect(),q=st.getBoundingClientRect(),z=q.width/1600;
+        s.style.transformOrigin=((r.left+r.width/2-q.left)/z)+'px '+((r.top+r.height*.55-q.top)/z)+'px';
+        const an=s.animate([{transform:'scale(1)'},{transform:'scale(16)'}],{duration:1150,easing:'cubic-bezier(.7,0,.9,.6)',fill:'forwards'});
+        setTimeout(()=>sweep(1,()=>{an.cancel();s.style.transformOrigin='';i++;k=0;paint(true)}),520)}
+      else sweep(1,()=>{i++;k=0;paint(true)})}}
   function prev(){if(busy)return;if(k>0){k--;paint(false)}else if(i>0){sweep(-1,()=>{i--;k=N[i];paint(true)})}}
   document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
   document.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>c.classList.toggle('flip'));c.addEventListener('transitionend',()=>c.classList.add('dealt'))});
