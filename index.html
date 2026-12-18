@@ -518,16 +518,19 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
 .finc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
 .bient{position:absolute;font-family:var(--disp);font-variation-settings:"opsz" 96,"wght" 760,"wdth" 92;font-size:150px;letter-spacing:-.02em;line-height:1;white-space:nowrap;opacity:0}
 .bient span{display:inline-block}
-.fin.on .bient{animation:bin 1s cubic-bezier(.2,.9,.3,1.2) .9s both,bspin 1.15s cubic-bezier(.6,0,.9,.4) 4.2s forwards}
-.fin.on .bient span{animation:bwink 1.5s ease-in-out 2.7s both}
+.fin.on .bient{animation:bin 1s cubic-bezier(.2,.9,.3,1.2) .9s both}
+.fin.on .bient span{animation:bwink 1.75s ease-in-out 2.7s forwards}
 @keyframes bin{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes bwink{0%,100%{transform:scaleY(1)}12%{transform:scaleY(.06)}24%{transform:scaleY(1)}62%{transform:scaleY(1)}80%{transform:scaleY(.06)}92%{transform:scaleY(1.04)}}
-@keyframes bspin{0%{opacity:1;transform:rotate(0) scale(1)}25%{opacity:1;transform:rotate(-12deg) scale(1,.5)}100%{opacity:0;transform:rotate(760deg) scale(0)}}
-.sig{position:absolute;text-align:center;opacity:0}
-.fin.on .sig{animation:sin 1.1s cubic-bezier(.2,1.5,.4,1) 5.3s both}
-@keyframes sin{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes bwink{0%{transform:scaleY(1)}9%{transform:scaleY(.05)}19%{transform:scaleY(1)}84%{transform:scaleY(1);opacity:1}99%{transform:scaleY(.04);opacity:1}100%{transform:scaleY(.04);opacity:0}}
+.sig{position:absolute;text-align:center}
+.sig .nm{opacity:0;transform:scaleY(.04)}
+.fin.on .sig .nm{animation:nopen .55s cubic-bezier(.3,1.6,.4,1) 4.45s both}
+@keyframes nopen{0%{opacity:0;transform:scaleY(.04)}1%{opacity:1;transform:scaleY(.04)}100%{opacity:1;transform:scaleY(1)}}
+.sig .ox{position:absolute;left:0;right:0;top:100%;opacity:0}
+.fin.on .sig .ox{animation:oxin 1.8s ease-out 5.3s both}
+@keyframes oxin{from{opacity:0}to{opacity:.9}}
 .sig .nm{font-family:var(--disp);font-variation-settings:"opsz" 96,"wght" 800,"wdth" 92;font-size:170px;line-height:1;letter-spacing:-.02em}
-.sig .ox{font-family:var(--text);font-variation-settings:"MONO" 1,"wght" 650;font-size:34px;letter-spacing:.5em;margin-top:22px;padding-left:.5em;opacity:.95}
+.sig .ox{font-family:var(--text);font-variation-settings:"MONO" 1,"wght" 650;font-size:34px;letter-spacing:.5em;margin-top:22px;padding-left:.5em}
 .front .sym{width:58px;height:58px;right:24px;bottom:24px}
 .front p{font-size:28px}
 .front p.big{font-size:58px}
@@ -692,7 +695,7 @@ b{font-variation-settings:"CASL" .15,"wght" 680;font-weight:normal}
   <div class="cap">
     <div data-k="1" style="--k:#FF7A55"><span class="l">L'enjeu <span class="pips"><i class="o"></i><i></i><i></i></span></span><p>Savoir <b>qui l'on est</b> avant de choisir à quoi l'on ressemble.</p></div>
     <div data-k="2" style="--k:var(--c3)"><span class="l">Ce qu'on fera <span class="pips"><i class="o"></i><i class="o"></i><i></i></span></span><p>Un <b>atelier branding</b>, ensemble, pour formuler l'identité de marque.</p></div>
-    <div data-k="3" style="--k:var(--c5)"><span class="l">Ce que ça garantit <span class="pips"><i class="o"></i><i class="o"></i><i class="o"></i></span></span><p><span class="hl"><b>Aucun visuel avant ce GO</b></span>&nbsp;: les images seront jugées sur des critères et un langage communs.</p></div>
+    <div data-k="3" style="--k:var(--c5)"><span class="l">Ce que ça garantit <span class="pips"><i class="o"></i><i class="o"></i><i class="o"></i></span></span><p><span class="hl"><b>Aucun visuel avant ce GO</b></span>&nbsp;: les concepts seront jugés sur des critères et un langage communs.</p></div>
   </div>
 </section>
 
